@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>清新待办事项</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="todo-card" aria-labelledby="app-title">
+      <header class="app-header">
+        <p class="eyebrow">Todo List</p>
+        <h1 id="app-title"><span aria-hidden="true">📝</span> 我的待办清单</h1>
+        <p class="subtitle">记录今天要完成的小目标，逐个打勾。</p>
+      </header>
+
+      <form class="todo-form" id="todo-form" autocomplete="off">
+        <label class="sr-only" for="todo-input">输入任务内容</label>
+        <input id="todo-input" type="text" placeholder="今天要做什么？" maxlength="80" required>
+        <label class="sr-only" for="priority-select">选择任务优先级</label>
+        <select id="priority-select" aria-label="选择任务优先级">
+          <option value="high">高优先级</option>
+          <option value="medium" selected>中优先级</option>
+          <option value="low">低优先级</option>
+        </select>
+        <button type="submit">➕ 添加任务</button>
+      </form>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat-item">
+          <span id="active-count">0</span>
+          <small>未完成</small>
+        </div>
+        <div class="stat-item completed-stat">
+          <span id="completed-count">0</span>
+          <small>已完成</small>
+        </div>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-label="待办事项列表"></ul>
+
+      <div class="actions-row">
+        <button class="clear-completed-btn" id="clear-completed" type="button">清空已完成</button>
+        <button class="clear-all-btn" id="clear-all" type="button">全部清空</button>
+      </div>
+
+      <p class="empty-state" id="empty-state">🌱 清单还是空的，写下今天的第一个小目标吧。</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
